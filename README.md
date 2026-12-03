@@ -1,51 +1,88 @@
-Delícias e Sabores de Fatu 🇨🇻
+# Delícias & Sabores de Fatu — Loja online
 
-Loja Online de Produtos Tradicionais e Artesanais de Cabo Verde
+Loja online responsiva para a produção artesanal de ponches e doces tradicionais de Cabo Verde, da Delícias & Sabores de Fatu (Ribeirinha, São Vicente).
 
-Sobre o projeto
+Projeto **SL-02 — Loja online com catálogo e pagamento por referência**, área temática *Sites e lojas online*.
 
-O projeto Delícias e Sabores de Fatu consiste no desenvolvimento de uma loja online moderna, intuitiva e responsiva, destinada à comercialização de produtos tradicionais e artesanais de Cabo Verde.
+## Problema
 
-A plataforma tem como objetivo aproximar os clientes dos sabores tradicionais cabo-verdianos, proporcionando uma experiência de compra simples, segura e acessível através da internet.
+Os clientes têm dificuldade em descobrir e encomendar produtos artesanais de forma centralizada. As encomendas chegavam por mensagens dispersas, sem registo nem controlo de stock.
 
-A loja disponibiliza um catálogo digital de produtos, permitindo aos visitantes explorar os artigos, consultar informações, selecionar quantidades, adicionar produtos ao carrinho e realizar encomendas online.
+## Solução
 
-Funcionalidades principais
+Uma página única (HTML, CSS e JavaScript, sem servidor próprio) com:
 
-Catálogo de produtos: apresentação dos produtos com fotografias, descrições e preços.
+- **Catálogo** de 14 produtos reais (ponches e doces), com fotografias, ingredientes, teor alcoólico e tamanhos.
+- **Carrinho** com quantidades, cálculo do total e frete de entrega (200 esc, apenas para entregas).
+- **Encomenda** com nome, telefone, e-mail, tipo de entrega, morada e forma de pagamento (referência ou transferência bancária, simulados no protótipo).
+- **Envio por WhatsApp** com o pedido já escrito, para confirmação.
+- **Registo automático** de cada encomenda numa folha de cálculo Google (aba *Encomendas*).
+- **Inventário** com stock inicial, entradas, vendas calculadas automaticamente e alerta "Repor" quando o stock chega ao mínimo.
+- **Painel da loja** (separado, protegido por senha), para ver o stock, o total do dia e as encomendas recentes, a partir do telemóvel.
 
-Categorias: organização dos produtos para facilitar a navegação.
+## Critério de sucesso
 
-Pesquisa de produtos: localização rápida dos artigos disponíveis.
+Publicação da loja com catálogo funcional e testes de encomenda concluídos. Estado: loja pronta, com três encomendas de teste registadas na folha de cálculo; publicação pública ainda pendente.
 
-Carrinho de compras: seleção e gestão dos produtos antes da encomenda.
+## Estrutura do repositório
 
-Finalização de encomendas: registo dos dados necessários para efetuar uma compra.
+```
+loja/index.html          Página da loja (catálogo, carrinho, encomenda)
+apps-script/Codigo.gs    Código do Google Apps Script (registo de encomendas, inventário e painel)
+dados-teste/             Dados fictícios: inventário inicial e encomendas de teste
+assets/logo.svg          Logótipo
+```
 
-Pagamento por referência: disponibilização de dados de pagamento por referência, conforme a integração com o serviço de pagamento escolhido.
+## Como pôr a funcionar
 
-Design responsivo: compatibilidade com computadores e smartphones.
+### 1. Folha de cálculo
 
-Objetivos do projeto
+Crie uma folha de cálculo Google com duas abas:
 
-Digitalizar o processo de comercialização da empresa.
+- **Encomendas**: cabeçalho na linha 1 (será criado automaticamente pelo código na primeira encomenda).
+- **Inventário**: importe o ficheiro `dados-teste/inventario.csv` ou crie as colunas *Produto, Tamanho, Stock inicial, Entradas, Vendas, Stock atual, Mínimo, Alerta*.
 
-Promover os produtos tradicionais de Cabo Verde.
+### 2. Google Apps Script
 
-Facilitar as compras através da internet.
+1. Na folha, vá a **Extensões > Apps Script**.
+2. Apague o conteúdo do editor e cole o conteúdo de `apps-script/Codigo.gs`.
+3. Substitua `ALTERAR-PARA-SUA-SENHA` por uma senha sua, para o painel.
+4. Clique em **Implementar > Nova implementação > App da Web**, com:
+   - *Executar como*: **Eu**
+   - *Quem tem acesso*: **Qualquer pessoa**
+5. Copie o URL gerado (termina em `/exec`).
 
-Melhorar a experiência e a satisfação dos clientes.
+Para atualizar o código depois, use **Implementar > Gerir implementações > lápis > Nova versão**. O URL não muda.
 
-Expandir a presença digital da marca.
+### 3. Loja
 
-Criar novas oportunidades de negócio.
+1. Em `loja/index.html`, substitua `COLOQUE-AQUI-O-LINK-DO-APPS-SCRIPT` pelo URL copiado no passo anterior.
+2. Abra o ficheiro no browser ou publique-o num serviço de páginas estáticas (por exemplo Netlify ou GitHub Pages).
 
-Identidade da marca
+### 4. Painel
 
-A Delícias e Sabores de Fatu valoriza a tradição, os sabores autênticos e a riqueza gastronómica de Cabo Verde, procurando unir a qualidade dos produtos artesanais à inovação tecnológica.
+Abra o URL do Apps Script acrescentando `?senha=` seguido da senha escolhida. Exemplo: `https://script.google.com/macros/s/.../exec?senha=SUA-SENHA`.
 
-Estado do projeto
+## Dados de teste
 
-Em desenvolvimento.
+Todos os dados em `dados-teste/` são fictícios. Os nomes, telefones, e-mails e moradas das encomendas de teste não correspondem a clientes reais.
 
-Delícias e Sabores de Fatu — Tradição, sabor e qualidade de Cabo Verde! 🇨🇻
+## Tecnologias
+
+- HTML, CSS e JavaScript (sem frameworks)
+- Google Sheets e Google Apps Script
+- WhatsApp (ligação `wa.me` com o pedido pré-preenchido)
+
+## Limitações conhecidas
+
+- Os pagamentos por referência e transferência são simulados. Não há integração bancária.
+- A senha do painel fica no código do Apps Script, pelo que deve ser uma senha só da loja.
+- O painel não mostra gráficos; mostra stock, totais e encomendas recentes.
+
+## Declaração de uso de IA
+
+A loja, o painel e o código foram desenvolvidos com o apoio do **Claude** (Anthropic), em conversa. O conteúdo (textos, produtos, preços, fotografias e informação sobre os produtos) foi fornecido pela proprietária. O código foi testado pela autora.
+
+## Autoria
+
+Fátima Oliveira — Delícias & Sabores de Fatu
